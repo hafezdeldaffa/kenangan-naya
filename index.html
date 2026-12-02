@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip Penjaga Kenangan Naya Sayang 🐾💕</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF7',
+            creamDark: '#F9F3E6',
+            peach: '#FFD6BA',
+            peachLight: '#FFEBE0',
+            sage: '#D4E2D4',
+            sageDark: '#A8C3A8',
+            cocoa: '#5C4033',
+            cocoaLight: '#856556',
+            terracotta: '#D97B59',
+            terracottaDark: '#BE6140',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 28px -6px rgba(92, 64, 51, 0.09)',
+            card: '0 14px 34px -8px rgba(92, 64, 51, 0.13)',
+            polaroid: '0 8px 22px rgba(92, 64, 51, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Aturan dasar halaman & pencegahan overflow horizontal */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: #FFFDF7;
+      color: #5C4033;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: clip;
+      overflow-y: auto;
+      background-color: #FFFDF7;
+      background-image: radial-gradient(#E8DCC8 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* SVG kucing selalu berada dalam batas kontainer */
+    svg.cat-art {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      overflow: visible;
+      transform-box: fill-box;
+      transform-origin: center center;
+    }
+
+    .interactive-cat {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .cat-card:hover .interactive-cat,
+    .interactive-cat:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    /* Animasi bagian tubuh kucing */
+    .anim-wag {
+      transform-origin: 20% 80%;
+      animation: catTailWag 3.2s ease-in-out infinite;
+    }
+
+    .anim-ear-l {
+      transform-origin: 70% 75%;
+      animation: catEarLeft 4s ease-in-out infinite;
+    }
+
+    .anim-ear-r {
+      transform-origin: 30% 75%;
+      animation: catEarRight 4s ease-in-out 0.35s infinite;
+    }
+
+    .anim-float {
+      animation: catFloat 3.6s ease-in-out infinite;
+    }
+
+    .anim-droop {
+      transform-origin: 50% 45%;
+      animation: catTiredSway 3s ease-in-out infinite;
+    }
+
+    .anim-pounce {
+      animation: catLongingHop 1.8s ease-in-out infinite;
+    }
+
+    .anim-grump {
+      transform-origin: 50% 60%;
+      animation: catGrumpShake 1.4s ease-in-out infinite;
+    }
+
+    .anim-cheer {
+      transform-origin: 50% 70%;
+      animation: catCheerBounce 1.25s ease-in-out infinite;
+    }
+
+    .anim-hug-left {
+      transform-origin: 65% 65%;
+      animation: catHugLeanLeft 2.4s ease-in-out infinite;
+    }
+
+    .anim-hug-right {
+      transform-origin: 35% 65%;
+      animation: catHugLeanRight 2.4s ease-in-out infinite;
+    }
+
+    .anim-heart-pulse {
+      transform-origin: 50% 50%;
+      animation: heartBeatSoft 1.5s ease-in-out infinite;
+    }
+
+    .anim-steam {
+      animation: steamFloat 2.4s ease-in-out infinite;
+    }
+
+    .anim-steam-delay {
+      animation: steamFloat 2.4s ease-in-out 0.8s infinite;
+    }
+
+    @keyframes catTailWag {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(9deg); }
+    }
+
+    @keyframes catEarLeft {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      88% { transform: rotate(-9deg); }
+      94% { transform: rotate(3deg); }
+    }
+
+    @keyframes catEarRight {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      88% { transform: rotate(9deg); }
+      94% { transform: rotate(-3deg); }
+    }
+
+    @keyframes catFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes catTiredSway {
+      0%, 100% { transform: rotate(-2.5deg) translateY(1px); }
+      50% { transform: rotate(2.5deg) translateY(3px); }
+    }
+
+    @keyframes catLongingHop {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.03); }
+    }
+
+    @keyframes catGrumpShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-3deg); }
+      75% { transform: rotate(3deg); }
+    }
+
+    @keyframes catCheerBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      45% { transform: translateY(-8px) scale(1.04); }
+    }
+
+    @keyframes catHugLeanLeft {
+      0%, 100% { transform: rotate(0deg) translateX(0px); }
+      50% { transform: rotate(4deg) translateX(3px); }
+    }
+
+    @keyframes catHugLeanRight {
+      0%, 100% { transform: rotate(0deg) translateX(0px); }
+      50% { transform: rotate(-4deg) translateX(-3px); }
+    }
+
+    @keyframes heartBeatSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    @keyframes steamFloat {
+      0% { opacity: 0; transform: translateY(3px); }
+      50% { opacity: 0.75; }
+      100% { opacity: 0; transform: translateY(-7px); }
+    }
+
+    /* Partikel selebrasi */
+    @keyframes particleDrift {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.65) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+      }
+    }
+
+    .fx-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 90;
+      animation: particleDrift 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Bingkai Polaroid */
+    .polaroid-box {
+      background: #FFFFFF;
+      padding: 12px 12px 28px 12px;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(92, 64, 51, 0.14);
+      border: 1px solid #EFE4D4;
+    }
+
+    /* Garis penghubung timeline desktop */
+    .timeline-spine {
+      background-image: linear-gradient(to bottom, #D97B59 45%, transparent 45%);
+      background-size: 3px 16px;
+      background-repeat: repeat-y;
+    }
+
+    .mood-btn-active {
+      background-color: #FFEBE0 !important;
+      border-color: #D97B59 !important;
+      box-shadow: 0 6px 16px rgba(217, 123, 89, 0.18);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-peach selection:text-cocoa">
+  <div class="app-shell">
+    <!-- ==================== TOMBOL KONTROL SUARA ==================== -->
+    <div class="fixed top-3 right-3 sm:top-4 sm:right-4 z-50">
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-label="Aktifkan atau matikan efek suara meow"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 backdrop-blur border border-peach shadow-soft text-cocoa text-xs sm:text-sm font-semibold hover:bg-peachLight transition-all active:scale-95 cursor-pointer"
+      >
+        <span id="soundIcon" class="text-base leading-none">🔊</span>
+        <span id="soundLabel" class="hidden sm:inline">Suara Meow: Aktif</span>
+      </button>
+    </div>
+
+    <!-- ==================== 1. HALAMAN PEMBUKA (GATEKEEPER) ==================== -->
+    <section
+      id="gatekeeperScreen"
+      class="fixed inset-0 z-40 flex items-center justify-center p-4 overflow-y-auto bg-cream/95 backdrop-blur-md transition-all duration-500"
+    >
+      <div class="relative w-full max-w-md my-auto bg-white rounded-3xl p-6 sm:p-8 shadow-card border-2 border-peach text-center">
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-peachLight text-cocoa text-xs font-semibold mb-3">
+          <span>🐾</span>
+          <span>Pos Penjagaan Haji Bubi</span>
+        </div>
+
+        <!-- Ilustrasi Haji Bubi: Kucing putih dengan corak bulat abu-abu di mata, bintik abu-abu di badan/ekor, kalung biru lonceng emas -->
+        <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto mb-3 anim-float flex items-center justify-center" onclick="playMeow(1.0)">
+          <svg viewBox="0 0 200 200" class="w-full h-full cat-art interactive-cat" aria-label="Haji Bubi Kucing Penjaga Gerbang">
+            <ellipse cx="95" cy="184" rx="54" ry="9" fill="#C4B5A2" opacity="0.55" />
+
+            <!-- Ekor dengan bintik abu-abu -->
+            <g class="anim-wag">
+              <path
+                d="M134 150 C166 144, 178 106, 166 84 C159 73, 146 78, 142 94 C138 110, 134 124, 126 132"
+                fill="#FFFFFF"
+                stroke="#94A3B8"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <ellipse cx="155" cy="91" rx="8.5" ry="7" transform="rotate(-18 155 91)" fill="#8E9AA8" />
+            </g>
+
+            <!-- Badan putih dengan bintik abu-abu -->
+            <ellipse cx="95" cy="144" rx="48" ry="40" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3.2" />
+            <ellipse cx="122" cy="142" rx="16" ry="20" transform="rotate(-14 122 142)" fill="#8E9AA8" />
+            <circle cx="105" cy="158" r="8.5" fill="#A1ACB8" />
+
+            <!-- Kaki bawah -->
+            <ellipse cx="64" cy="177" rx="14" ry="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3" />
+            <ellipse cx="95" cy="179" rx="14" ry="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3" />
+            <ellipse cx="125" cy="176" rx="14" ry="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3" />
+
+            <!-- Kalung biru berlonceng emas -->
+            <path d="M56 112 Q95 126 134 112" fill="none" stroke="#1E3A8A" stroke-width="11" stroke-linecap="round" />
+            <circle cx="95" cy="121" r="10.5" fill="#EAB308" stroke="#A16207" stroke-width="2.2" />
+            <circle cx="95" cy="120" r="6.5" fill="#FACC15" opacity="0.6" />
+
+            <!-- Telinga kiri & kanan -->
+            <g class="anim-ear-l">
+              <polygon points="52,72 47,26 82,48" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3.2" stroke-linejoin="round" />
+              <polygon points="50,49 47,26 67,39" fill="#8E9AA8" />
+              <polygon points="56,66 53,42 73,54" fill="#FBCFE8" />
+            </g>
+            <g class="anim-ear-r">
+              <polygon points="138,72 143,26 108,48" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3.2" stroke-linejoin="round" />
+              <polygon points="140,49 143,26 123,39" fill="#8E9AA8" />
+              <polygon points="134,66 137,42 117,54" fill="#FBCFE8" />
+            </g>
+
+            <!-- Kepala putih bulat -->
+            <ellipse cx="95" cy="80" rx="50" ry="41" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3.2" />
+
+            <!-- Corak bulat abu-abu di sekitar mata -->
+            <circle cx="71" cy="76" r="18" fill="#8E9AA8" />
+            <circle cx="119" cy="76" r="18" fill="#8E9AA8" />
+
+            <!-- Mata -->
+            <circle cx="72" cy="77" r="9.5" fill="#1E293B" />
+            <circle cx="69" cy="74" r="3.2" fill="#FFFFFF" />
+            <circle cx="74" cy="79" r="1.4" fill="#FFFFFF" />
+
+            <circle cx="118" cy="77" r="9.5" fill="#1E293B" />
+            <circle cx="115" cy="74" r="3.2" fill="#FFFFFF" />
+            <circle cx="120" cy="79" r="1.4" fill="#FFFFFF" />
+
+            <!-- Pipi, hidung, mulut & kumis -->
+            <ellipse cx="59" cy="91" rx="8.5" ry="4.5" fill="#F9A8D4" opacity="0.85" />
+            <ellipse cx="131" cy="91" rx="8.5" ry="4.5" fill="#F9A8D4" opacity="0.85" />
+            <polygon points="91,87 99,87 95,92" fill="#F472B6" />
+            <path d="M86 96 Q90.5 102 95 96 Q99.5 102 104 96" fill="none" stroke="#4A3525" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="36" y1="84" x2="55" y2="87" stroke="#8E9AA8" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="35" y1="93" x2="54" y2="92" stroke="#8E9AA8" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="154" y1="84" x2="135" y2="87" stroke="#8E9AA8" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="155" y1="93" x2="136" y2="92" stroke="#8E9AA8" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mb-3">
+          Eitsss, Stop Dulu Cantik! 🐾💖
+        </h1>
+
+        <div class="bg-creamDark rounded-2xl p-4 mb-5 border border-peach/70">
+          <p class="text-sm sm:text-base text-cocoa leading-relaxed">
+            "Meoww! Kenalin aku <span class="font-bold text-cocoa">Haji Bubi</span>, satpam meong paling gemoy di sini! Area spesial ini dijagain ketat 24 jam dan cuma boleh dibuka sama satu bidadari manis kesayangan Hafezd bernama <span class="font-bold text-terracotta underline decoration-wavy decoration-peach">Naya</span>. Beneran Naya kan nih?!"
+          </p>
+        </div>
+
+        <p id="cheekyMessage" class="min-h-[1.5rem] text-xs sm:text-sm font-medium text-terracotta mb-4 transition-opacity duration-200 opacity-0">
+          Hisss!! Radar Haji Bubi udah nangkep manisnya Naya! Pencet tombol masuk di samping ya sayang~ 😼💕
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="confirmNayaBtn"
+            type="button"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
+          >
+            Iya dong, ini Naya 🐾💕
+          </button>
+
+          <button
+            id="notNayaBtn"
+            type="button"
+            class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-creamDark hover:bg-peachLight text-cocoaLight font-semibold text-xs sm:text-sm border border-peach transition-all duration-200 cursor-pointer"
+          >
+            Bukan, aku cuma numpang lewat
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KONTEN UTAMA WEBSITE ==================== -->
+    <main id="mainContent" class="w-full pb-28 sm:pb-32">
+      <!-- Header -->
+      <header class="pt-14 pb-8 px-4 sm:px-6 max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-peachLight border border-peach text-cocoa text-xs sm:text-sm font-semibold mb-4 shadow-sm">
+          <span>🐱</span>
+          <span>Arsip Manis Buat Naya dari Hafezd</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-cocoa tracking-tight leading-tight mb-4">
+          Arsip Penjaga Kenangan Naya 💕
+        </h1>
+
+        <p class="text-cocoaLight text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-6">
+          Kumpulan cerita manis, lucu, dan berkesan bareng kamu yang dijaga sama para kucing penjaga. Klik kartu kucingnya buat buka foto, edit cerita, atau nambah bab kenangan baru kita.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <button
+            id="openAddMemoryBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95 cursor-pointer"
+          >
+            <span>+ Tambah Bab / Memori Baru</span>
+          </button>
+
+          <button
+            id="exportBackupBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white hover:bg-creamDark text-cocoa text-xs sm:text-sm font-semibold border border-peach shadow-sm transition-all active:scale-95 cursor-pointer"
+          >
+            <span>💾 Ekspor Backup (.json)</span>
+          </button>
+
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white hover:bg-creamDark text-cocoa text-xs sm:text-sm font-semibold border border-peach shadow-sm transition-all active:scale-95 cursor-pointer">
+            <span>📂 Impor Backup (.json)</span>
+            <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+
+        <p id="storageNotice" class="mt-3 text-xs text-cocoaLight">
+          ✨ Perubahan foto, cerita, dan bab baru otomatis tersimpan di browser perangkat ini.
+        </p>
+      </header>
+
+      <!-- ==================== 2. JALUR TIMELINE ==================== -->
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 py-4 relative">
+        <div class="hidden md:block absolute left-1/2 top-10 bottom-10 w-1 -translate-x-1/2 timeline-spine opacity-60 pointer-events-none"></div>
+
+        <div id="timelineContainer" class="space-y-8 md:space-y-12 relative">
+          <!-- Dirender dinamis lewat JavaScript -->
+        </div>
+      </section>
+
+      <!-- ==================== 3. MESIN MOOD BOOSTER + ANIMASI KUCING ==================== -->
+      <section id="moodSection" class="max-w-3xl mx-auto px-4 sm:px-6 mt-12 mb-12">
+        <div class="bg-sage/45 border-2 border-sageDark/50 rounded-3xl p-5 sm:p-8 text-center shadow-soft">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-cocoa text-xs font-bold mb-3 shadow-sm">
+            🧶 Mesin Mood Booster Naya
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mb-2">
+            Naya Lagi Merasa Gimana Hari Ini? 🥺
+          </h2>
+          <p class="text-xs sm:text-sm text-cocoaLight mb-6">
+            Pilih salah satu mood di bawah ini biar kucing ekspresifnya muncul dan ngirim peluk hangat dari Hafezd:
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-5">
+            <button
+              type="button"
+              data-mood="capek"
+              onclick="selectMood('capek')"
+              class="mood-btn p-3 rounded-2xl bg-white hover:bg-peachLight border border-peach text-cocoa text-xs sm:text-sm font-semibold transition-all shadow-sm active:scale-95 cursor-pointer"
+            >
+              🥱 Capek Banget
+            </button>
+            <button
+              type="button"
+              data-mood="kangen"
+              onclick="selectMood('kangen')"
+              class="mood-btn p-3 rounded-2xl bg-white hover:bg-peachLight border border-peach text-cocoa text-xs sm:text-sm font-semibold transition-all shadow-sm active:scale-95 cursor-pointer"
+            >
+              🥺 Lagi Kangen
+            </button>
+            <button
+              type="button"
+              data-mood="ngambek"
+              onclick="selectMood('ngambek')"
+              class="mood-btn p-3 rounded-2xl bg-white hover:bg-peachLight border border-peach text-cocoa text-xs sm:text-sm font-semibold transition-all shadow-sm active:scale-95 cursor-pointer"
+            >
+              😾 Lagi Ngambek
+            </button>
+            <button
+              type="button"
+              data-mood="semangat"
+              onclick="selectMood('semangat')"
+              class="mood-btn p-3 rounded-2xl bg-white hover:bg-peachLight border border-peach text-cocoa text-xs sm:text-sm font-semibold transition-all shadow-sm active:scale-95 cursor-pointer"
+            >
+              ✨ Butuh Semangat
+            </button>
+          </div>
+
+          <!-- Panel Hasil Mood dengan Ilustrasi Kucing Ekspresif Berukuran Proporsional -->
+          <div id="moodResponseBox" class="bg-white rounded-2xl p-4 sm:p-6 border border-sageDark/40 text-cocoa shadow-inner">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-center sm:text-left">
+              <div id="moodCatStage" class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center rounded-2xl bg-creamDark border border-peach/60 p-2 overflow-hidden">
+                <!-- SVG Kucing Mood dirender lewat JS -->
+              </div>
+              <div class="flex-1 min-w-0">
+                <div id="moodBadgeLabel" class="inline-block px-2.5 py-0.5 rounded-full bg-peachLight text-terracotta text-xs font-bold mb-1.5">
+                  Siap Menemani Naya
+                </div>
+                <p id="moodTextOutput" class="text-sm sm:text-base text-cocoa leading-relaxed">
+                  Pilih salah satu tombol mood di atas ya cantikku Naya. Nanti kucingnya gerak sesuai perasaan kamu! 🐾💕
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. KUPON PELUK & CIUM + KUCING PENJAGA MASA DEPAN ==================== -->
+      <footer class="max-w-3xl mx-auto px-4 sm:px-6 mt-8 pb-16 sm:pb-20">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border-2 border-peach shadow-card text-center relative overflow-hidden">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-peachLight text-cocoa text-xs font-bold mb-4">
+            <span>📜</span>
+            <span>Kupon Peluk &amp; Cium • Kucing Penjaga Masa Depan</span>
+          </div>
+
+          <!-- Ilustrasi Dua Kucing Berpelukan Hangat Berukuran Proporsional -->
+          <div class="w-40 h-36 sm:w-44 sm:h-40 mx-auto mb-4 flex items-center justify-center rounded-2xl bg-creamDark/70 border border-peach/60 p-2 overflow-hidden" onclick="playMeow(1.15)">
+            <svg viewBox="0 0 220 180" class="w-full h-full cat-art interactive-cat" aria-label="Dua Kucing Berpelukan Hangat">
+              <!-- Hati melayang di atas -->
+              <path class="anim-heart-pulse" d="M110 34 C110 26, 98 22, 95 30 C92 22, 80 26, 80 34 C80 43, 95 50, 95 50 C95 50, 110 43, 110 34 Z" fill="#F472B6" transform="translate(15, -8)" />
+
+              <!-- Kucing Kiri (Abu-abu lembut) -->
+              <g class="anim-hug-left">
+                <path class="anim-wag" d="M46 142 C24 136, 20 112, 34 106" fill="none" stroke="#94A3B8" stroke-width="9" stroke-linecap="round" />
+                <ellipse cx="82" cy="126" rx="34" ry="32" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" />
+                <polygon points="56,74 50,44 76,60" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon points="94,64 102,40 114,62" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" stroke-linejoin="round" />
+                <ellipse cx="84" cy="84" rx="36" ry="30" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" />
+                <path d="M68 83 Q74 78 80 83" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M94 83 Q100 78 106 83" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="66" cy="91" rx="6" ry="3.5" fill="#F9A8D4" opacity="0.8" />
+                <polygon points="85,90 91,90 88,94" fill="#F472B6" />
+                <path d="M82 97 Q88 102 94 97" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Lengan memeluk ke kanan -->
+                <path d="M98 116 Q122 118 128 128" fill="none" stroke="#64748B" stroke-width="9" stroke-linecap="round" />
+                <path d="M98 116 Q122 118 128 128" fill="none" stroke="#E2E8F0" stroke-width="5.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Kucing Kanan (Krem Peach hangat) -->
+              <g class="anim-hug-right">
+                <path class="anim-wag" d="M174 142 C196 136, 200 112, 186 106" fill="none" stroke="#D97B59" stroke-width="9" stroke-linecap="round" />
+                <ellipse cx="138" cy="126" rx="34" ry="32" fill="#FFD6BA" stroke="#9A5B43" stroke-width="2.2" />
+                <polygon points="106,62 118,40 126,64" fill="#FFD6BA" stroke="#9A5B43" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon points="144,60 170,44 164,74" fill="#FFD6BA" stroke="#9A5B43" stroke-width="2.2" stroke-linejoin="round" />
+                <ellipse cx="136" cy="84" rx="36" ry="30" fill="#FFD6BA" stroke="#9A5B43" stroke-width="2.2" />
+                <path d="M114 83 Q120 78 126 83" fill="none" stroke="#5C4033" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M140 83 Q146 78 152 83" fill="none" stroke="#5C4033" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="154" cy="91" rx="6" ry="3.5" fill="#F9A8D4" opacity="0.8" />
+                <polygon points="129,90 135,90 132,94" fill="#F472B6" />
+                <path d="M126 97 Q132 102 138 97" fill="none" stroke="#5C4033" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Lengan memeluk ke kiri -->
+                <path d="M122 116 Q98 118 92 128" fill="none" stroke="#9A5B43" stroke-width="9" stroke-linecap="round" />
+                <path d="M122 116 Q98 118 92 128" fill="none" stroke="#FFEBE0" stroke-width="5.5" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mb-3">
+            Masih Banyak Bab Manis yang Menunggu Kita 💕
+          </h2>
+
+          <p class="text-sm sm:text-base text-cocoa leading-relaxed max-w-xl mx-auto mb-7">
+            "Semua cerita di atas baru langkah awal, sayangku Naya. Masih ada banyak kopi baru, mangkuk Futago Ya berikutnya, liburan ke kota-kota seru, dan sesi mabar Valorant bareng kamu. Makasih ya udah jadi rumah ternyaman buat Hafezd. Lovyu selalu! 😘🐾"
+          </p>
+
+          <button
+            id="claimHugBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all active:scale-95 cursor-pointer"
+          >
+            <span>Klaim Kupon Peluk &amp; Cium dari Hafezd 🐾💕</span>
+          </button>
+
+          <p class="mt-7 text-xs text-cocoaLight">
+            Dibuat khusus dengan sayang oleh <span class="font-semibold text-cocoa">Hafezd</span> untuk <span class="font-semibold text-cocoa">Naya</span> ❤️✨
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ==================== MODAL DETAIL KENANGAN (FOTO & EDIT TEKS) ==================== -->
+    <div
+      id="memoryModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 overflow-y-auto bg-cocoa/50 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="relative w-full max-w-lg my-auto bg-cream rounded-3xl p-5 sm:p-7 shadow-2xl border-2 border-peach max-h-[90vh] overflow-y-auto">
+        <button
+          id="closeMemoryModalBtn"
+          type="button"
+          aria-label="Tutup kartu kenangan"
+          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-creamDark hover:bg-peach text-cocoa flex items-center justify-center font-bold transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage/60 text-cocoa text-xs font-bold mb-2">
+          <span>📍</span>
+          <span id="modalLocation">Lokasi</span>
+        </div>
+
+        <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mb-4 pr-8">
+          Judul Momen
+        </h3>
+
+        <div class="polaroid-box mb-5">
+          <div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-creamDark flex items-center justify-center border border-peach/50">
+            <img
+              id="modalPhotoPreview"
+              src=""
+              alt="Foto Kenangan Naya"
+              class="hidden w-full h-full object-cover"
+            />
+
+            <div id="modalPhotoPlaceholder" class="flex flex-col items-center justify-center p-4 text-center">
+              <div id="modalCatIllustration" class="w-24 h-24 sm:w-28 sm:h-28 mb-2 flex items-center justify-center overflow-hidden"></div>
+              <p class="text-xs sm:text-sm font-semibold text-cocoa">
+                Bingkai ini belum dipasangi foto nih sayang~
+              </p>
+              <p class="text-xs text-cocoaLight mt-0.5">
+                Klik tombol di bawah buat pasang foto favorit kita!
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
+            <span id="modalGuardianTag" class="font-serif italic text-xs sm:text-sm text-cocoaLight">
+              Dijaga oleh Si Kucing
+            </span>
+
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-peachLight hover:bg-peach text-cocoa text-xs font-bold cursor-pointer transition-colors">
+              <span>📷 Pasang / Ganti Foto</span>
+              <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-peach/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">
+              💌 Cerita Manis Hafezd
+            </span>
+            <button
+              id="toggleEditStoryBtn"
+              type="button"
+              class="text-xs font-semibold text-cocoaLight hover:text-terracotta underline cursor-pointer"
+            >
+              ✏️ Edit Cerita
+            </button>
+          </div>
+
+          <p id="modalStoryText" class="text-sm sm:text-base text-cocoa leading-relaxed">
+            Cerita kenangan...
+          </p>
+
+          <div id="modalStoryEditContainer" class="hidden space-y-2.5">
+            <textarea
+              id="modalStoryTextarea"
+              rows="4"
+              class="w-full rounded-xl border border-peach p-3 text-sm text-cocoa bg-cream focus:outline-none focus:ring-2 focus:ring-terracotta"
+            ></textarea>
+            <div class="flex justify-end gap-2">
+              <button
+                id="cancelEditStoryBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl bg-creamDark text-cocoa text-xs font-semibold cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                id="saveEditStoryBtn"
+                type="button"
+                class="px-4 py-1.5 rounded-xl bg-terracotta text-white text-xs font-bold cursor-pointer"
+              >
+                Simpan Cerita
+              </button>
+            </div>
+          </div>
+
+          <div id="customMemoryDeleteArea" class="hidden mt-4 pt-3 border-t border-peach/60">
+            <button
+              id="deleteCustomMemoryBtn"
+              type="button"
+              class="text-xs font-semibold text-rose-600 hover:text-rose-700 underline cursor-pointer"
+            >
+              🗑️ Hapus Bab Tambahan Ini
+            </button>
+            <div id="confirmDeleteBox" class="hidden mt-2 flex items-center gap-2">
+              <span class="text-xs text-cocoa">Yakin mau hapus bab ini?</span>
+              <button
+                id="confirmDeleteYesBtn"
+                type="button"
+                class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer"
+              >
+                Ya, Hapus
+              </button>
+              <button
+                id="confirmDeleteNoBtn"
+                type="button"
+                class="px-3 py-1 rounded-lg bg-creamDark text-cocoa text-xs font-semibold cursor-pointer"
+              >
+                Batal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL TAMBAH BAB / MEMORI BARU ==================== -->
+    <div
+      id="addMemoryModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 overflow-y-auto bg-cocoa/50 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="relative w-full max-w-lg my-auto bg-cream rounded-3xl p-5 sm:p-7 shadow-2xl border-2 border-peach max-h-[90vh] overflow-y-auto">
+        <button
+          id="closeAddMemoryModalBtn"
+          type="button"
+          aria-label="Tutup form tambah bab"
+          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-creamDark hover:bg-peach text-cocoa flex items-center justify-center font-bold transition-colors cursor-pointer"
+        >
+          ✕
+        </button>
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-peachLight text-cocoa text-xs font-bold mb-2">
+          <span>🐱</span>
+          <span>Bab Kenangan Baru</span>
+        </div>
+
+        <h3 class="font-serif text-2xl font-bold text-cocoa mb-4 pr-8">
+          Tambah Memori Bareng Naya
+        </h3>
+
+        <form id="addMemoryForm" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="newStepInput" class="block text-xs font-bold text-cocoa mb-1">Label Bab</label>
+              <input
+                id="newStepInput"
+                type="text"
+                placeholder="Contoh: Bab 05"
+                class="w-full rounded-xl border border-peach bg-white px-3 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-terracotta"
+              />
+            </div>
+            <div>
+              <label for="newLocationInput" class="block text-xs font-bold text-cocoa mb-1">Lokasi / Tag Momen</label>
+              <input
+                id="newLocationInput"
+                type="text"
+                required
+                placeholder="Contoh: Pantai Jimbaran"
+                class="w-full rounded-xl border border-peach bg-white px-3 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-terracotta"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="newTitleInput" class="block text-xs font-bold text-cocoa mb-1">Judul Bab</label>
+              <input
+                id="newTitleInput"
+                type="text"
+                required
+                placeholder="Contoh: Sunset Manis Berdua"
+                class="w-full rounded-xl border border-peach bg-white px-3 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-terracotta"
+              />
+            </div>
+            <div>
+              <label for="newGuardianSelect" class="block text-xs font-bold text-cocoa mb-1">Karakter Kucing Penjaga</label>
+              <select
+                id="newGuardianSelect"
+                class="w-full rounded-xl border border-peach bg-white px-3 py-2 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-terracotta"
+              >
+                <option value="barista">Si Kucing Barista</option>
+                <option value="lapar">Si Kucing Doyan Makan</option>
+                <option value="turis">Si Kucing Turis</option>
+                <option value="gamer">Si Kucing Mabar</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="newStoryTextarea" class="block text-xs font-bold text-cocoa mb-1">Cerita Kenangan</label>
+            <textarea
+              id="newStoryTextarea"
+              rows="3"
+              required
+              placeholder="Tulis cerita manis atau lucu bareng Naya..."
+              class="w-full rounded-xl border border-peach bg-white p-3 text-sm text-cocoa focus:outline-none focus:ring-2 focus:ring-terracotta"
+            ></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-cocoa mb-1">Foto Awal (Opsional)</label>
+            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-peachLight hover:bg-peach text-cocoa text-xs font-bold cursor-pointer transition-colors">
+              <span>📷 Pilih Foto</span>
+              <input id="newPhotoInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <span id="newPhotoStatus" class="ml-2 text-xs text-cocoaLight">Belum ada foto dipilih</span>
+          </div>
+
+          <div class="pt-2 flex justify-end gap-2">
+            <button
+              id="cancelAddMemoryBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-creamDark text-cocoa text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer"
+            >
+              Simpan Bab Baru 🐾
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL KUPON PELUK & CIUM ==================== -->
+    <div
+      id="couponModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 overflow-y-auto bg-cocoa/50 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="relative w-full max-w-md my-auto bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-dashed border-terracotta text-center">
+        <button
+          id="closeCouponModalBtn"
+          type="button"
+          aria-label="Tutup kupon"
+          class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-creamDark hover:bg-peach text-cocoa flex items-center justify-center font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+
+        <div class="inline-block px-3.5 py-1 rounded-full bg-peachLight text-terracotta text-xs font-extrabold tracking-wide uppercase mb-3">
+          🎟️ Kupon Spesial Naya
+        </div>
+
+        <!-- Ilustrasi mini kucing berpelukan di modal -->
+        <div class="w-28 h-24 mx-auto mb-2 flex items-center justify-center overflow-hidden">
+          <svg viewBox="0 0 220 180" class="w-full h-full cat-art" aria-hidden="true">
+            <g class="anim-hug-left">
+              <ellipse cx="82" cy="122" rx="32" ry="30" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" />
+              <ellipse cx="84" cy="84" rx="34" ry="28" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" />
+              <path d="M68 83 Q74 78 80 83" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M94 83 Q100 78 106 83" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+            <g class="anim-hug-right">
+              <ellipse cx="138" cy="122" rx="32" ry="30" fill="#FFD6BA" stroke="#9A5B43" stroke-width="2.2" />
+              <ellipse cx="136" cy="84" rx="34" ry="28" fill="#FFD6BA" stroke="#9A5B43" stroke-width="2.2" />
+              <path d="M114 83 Q120 78 126 83" fill="none" stroke="#5C4033" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M140 83 Q146 78 152 83" fill="none" stroke="#5C4033" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+            <path class="anim-heart-pulse" d="M120 34 C120 26, 108 22, 105 30 C102 22, 90 26, 90 34 C90 43, 105 50, 105 50 C105 50, 120 43, 120 34 Z" fill="#F472B6" />
+          </svg>
+        </div>
+
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mb-2">
+          Kupon Peluk &amp; Cium Hangat!
+        </h3>
+
+        <p class="text-sm text-cocoaLight leading-relaxed mb-5">
+          Kupon ini berlaku kapan saja buat <strong class="text-cocoa">Naya</strong>. Tunjukin aja ke <strong class="text-cocoa">Hafezd</strong> biar langsung ditunaikan peluk dan ciumnya!
+        </p>
+
+        <div class="bg-creamDark rounded-2xl p-3.5 border border-peach text-xs text-cocoa space-y-1 mb-5">
+          <div><strong>Penerima:</strong> Naya Sayang</div>
+          <div><strong>Dari:</strong> Hafezd</div>
+          <div><strong>Status:</strong> <span class="text-emerald-700 font-bold">Siap Diklaim Kapan Saja ✓</span></div>
+        </div>
+
+        <button
+          id="acceptCouponBtn"
+          type="button"
+          class="w-full py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm sm:text-base shadow-md transition-all active:scale-95 cursor-pointer"
+        >
+          Klaim Peluk &amp; Cium Sekarang 🐾💕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== KONFIGURASI PENYIMPANAN AMAN ====================
+    const STORAGE_KEY = 'arsip_kenangan_naya_hafezd_v1';
+    const DEFAULT_IDS = [1, 2, 3, 4];
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage ? window.localStorage.getItem(key) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, value);
+          return true;
+        }
+      } catch (_) {
+        // Mengabaikan batas kuota atau pembatasan storage di lingkungan tertentu
+      }
+      return false;
+    }
+
+    // ==================== ILUSTRASI SVG KUCING PENJAGA BAB ====================
+    const CAT_SVGS = {
+      barista: `
+        <svg viewBox="0 0 200 200" class="w-full h-full cat-art interactive-cat" aria-label="Si Kucing Barista">
+          <path class="anim-wag" d="M145 148 C172 142, 178 112, 162 104 C150 98, 146 116, 140 130" fill="none" stroke="#D97B59" stroke-width="13" stroke-linecap="round" />
+          <ellipse cx="100" cy="145" rx="48" ry="40" fill="#E89B78" />
+          <path d="M72 126 L128 126 L134 178 L66 178 Z" fill="#8FB399" stroke="#5C4033" stroke-width="2" />
+          <g class="anim-ear-l">
+            <polygon points="56,78 48,36 82,58" fill="#E89B78" stroke="#E89B78" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="58,70 53,45 74,58" fill="#FFD6BA" />
+          </g>
+          <g class="anim-ear-r">
+            <polygon points="144,78 152,36 118,58" fill="#E89B78" stroke="#E89B78" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="142,70 147,45 126,58" fill="#FFD6BA" />
+          </g>
+          <ellipse cx="100" cy="88" rx="48" ry="39" fill="#E89B78" />
+          <ellipse cx="69" cy="95" rx="8" ry="4.5" fill="#FCA5A5" opacity="0.7" />
+          <ellipse cx="131" cy="95" rx="8" ry="4.5" fill="#FCA5A5" opacity="0.7" />
+          <circle cx="79" cy="84" r="7" fill="#3E2723" />
+          <circle cx="77" cy="82" r="2.3" fill="#FFFFFF" />
+          <circle cx="121" cy="84" r="7" fill="#3E2723" />
+          <circle cx="119" cy="82" r="2.3" fill="#FFFFFF" />
+          <polygon points="96,92 104,92 100,97" fill="#F472B6" />
+          <path d="M93 100 Q96.5 104 100 100 Q103.5 104 107 100" fill="none" stroke="#3E2723" stroke-width="2.3" stroke-linecap="round" />
+          <g transform="translate(82, 134)">
+            <rect x="0" y="10" width="34" height="26" rx="5" fill="#FFFDF7" stroke="#5C4033" stroke-width="2.2" />
+            <path d="M34 15 C42 15, 42 29, 34 29" fill="none" stroke="#5C4033" stroke-width="2.5" stroke-linecap="round" />
+            <path class="anim-steam" d="M11 5 Q8 0 11 -5" fill="none" stroke="#856556" stroke-width="2" stroke-linecap="round" />
+            <path class="anim-steam-delay" d="M22 5 Q25 0 22 -5" fill="none" stroke="#856556" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </svg>
+      `,
+      lapar: `
+        <svg viewBox="0 0 200 200" class="w-full h-full cat-art interactive-cat" aria-label="Si Kucing Doyan Makan">
+          <path class="anim-wag" d="M145 148 C172 142, 178 112, 162 104 C150 98, 146 116, 140 130" fill="none" stroke="#F6C270" stroke-width="13" stroke-linecap="round" />
+          <ellipse cx="100" cy="145" rx="50" ry="40" fill="#F9D28B" />
+          <g class="anim-ear-l">
+            <polygon points="56,78 48,36 82,58" fill="#F9D28B" stroke="#F9D28B" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="58,70 53,45 74,58" fill="#FBCFE8" />
+          </g>
+          <g class="anim-ear-r">
+            <polygon points="144,78 152,36 118,58" fill="#F9D28B" stroke="#F9D28B" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="142,70 147,45 126,58" fill="#FBCFE8" />
+          </g>
+          <ellipse cx="100" cy="88" rx="48" ry="39" fill="#F9D28B" />
+          <path d="M93 52 L93 62 M100 50 L100 63 M107 52 L107 62" stroke="#D97706" stroke-width="3" stroke-linecap="round" />
+          <path d="M71 86 Q79 76 87 86" fill="none" stroke="#5C4033" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M113 86 Q121 76 129 86" fill="none" stroke="#5C4033" stroke-width="3.2" stroke-linecap="round" />
+          <ellipse cx="68" cy="95" rx="8.5" ry="5" fill="#FCA5A5" opacity="0.75" />
+          <ellipse cx="132" cy="95" rx="8.5" ry="5" fill="#FCA5A5" opacity="0.75" />
+          <polygon points="96,92 104,92 100,97" fill="#F472B6" />
+          <path d="M92 100 Q100 110 108 100 Z" fill="#F87171" />
+          <g transform="translate(68, 134)">
+            <line x1="10" y1="8" x2="58" y2="-4" stroke="#78350F" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="12" y1="13" x2="60" y2="3" stroke="#78350F" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="24" cy="14" r="7" fill="#FFFDF7" />
+            <circle cx="24" cy="14" r="3.5" fill="#F59E0B" />
+            <path d="M4 16 L60 16 C58 36, 46 42, 32 42 C18 42, 6 36, 4 16 Z" fill="#D97B59" stroke="#5C4033" stroke-width="2" />
+          </g>
+        </svg>
+      `,
+      turis: `
+        <svg viewBox="0 0 200 200" class="w-full h-full cat-art interactive-cat" aria-label="Si Kucing Turis">
+          <path class="anim-wag" d="M145 148 C172 142, 178 112, 162 104 C150 98, 146 116, 140 130" fill="none" stroke="#C8B6A6" stroke-width="13" stroke-linecap="round" />
+          <ellipse cx="100" cy="145" rx="48" ry="40" fill="#DFD3C3" />
+          <g class="anim-ear-l">
+            <polygon points="56,78 48,38 82,58" fill="#DFD3C3" stroke="#DFD3C3" stroke-width="4" stroke-linejoin="round" />
+          </g>
+          <g class="anim-ear-r">
+            <polygon points="144,78 152,38 118,58" fill="#DFD3C3" stroke="#DFD3C3" stroke-width="4" stroke-linejoin="round" />
+          </g>
+          <ellipse cx="100" cy="88" rx="48" ry="39" fill="#DFD3C3" />
+          <ellipse cx="100" cy="52" rx="56" ry="11" fill="#FDE68A" stroke="#D97706" stroke-width="2" />
+          <path d="M72 52 C74 32, 126 32, 128 52 Z" fill="#FCD34D" stroke="#D97706" stroke-width="2" />
+          <rect x="64" y="75" width="30" height="18" rx="6" fill="#292524" />
+          <rect x="106" y="75" width="30" height="18" rx="6" fill="#292524" />
+          <line x1="94" y1="81" x2="106" y2="81" stroke="#292524" stroke-width="3" />
+          <polygon points="96,97 104,97 100,101" fill="#F472B6" />
+          <path d="M93 104 Q100 109 107 104" fill="none" stroke="#5C4033" stroke-width="2.3" stroke-linecap="round" />
+        </svg>
+      `,
+      gamer: `
+        <svg viewBox="0 0 200 200" class="w-full h-full cat-art interactive-cat" aria-label="Si Kucing Mabar">
+          <path class="anim-wag" d="M145 148 C172 142, 178 112, 162 104 C150 98, 146 116, 140 130" fill="none" stroke="#4B5563" stroke-width="13" stroke-linecap="round" />
+          <ellipse cx="100" cy="145" rx="48" ry="40" fill="#374151" />
+          <path d="M70 124 L130 124 L135 178 L65 178 Z" fill="#1F2937" stroke="#FF4655" stroke-width="2" />
+          <g class="anim-ear-l">
+            <polygon points="56,78 48,36 82,58" fill="#4B5563" stroke="#4B5563" stroke-width="4" stroke-linejoin="round" />
+          </g>
+          <g class="anim-ear-r">
+            <polygon points="144,78 152,36 118,58" fill="#4B5563" stroke="#4B5563" stroke-width="4" stroke-linejoin="round" />
+          </g>
+          <ellipse cx="100" cy="88" rx="48" ry="39" fill="#4B5563" />
+          <path d="M50 86 C48 44, 152 44, 150 86" fill="none" stroke="#FF4655" stroke-width="7" stroke-linecap="round" />
+          <rect x="42" y="72" width="14" height="28" rx="7" fill="#1F2937" stroke="#FF4655" stroke-width="2.5" />
+          <rect x="144" y="72" width="14" height="28" rx="7" fill="#1F2937" stroke="#FF4655" stroke-width="2.5" />
+          <rect x="62" y="73" width="76" height="19" rx="7" fill="#FF4655" opacity="0.28" stroke="#FF4655" stroke-width="1.8" />
+          <circle cx="79" cy="84" r="6.5" fill="#FBBF24" />
+          <circle cx="79" cy="84" r="3" fill="#1F2937" />
+          <circle cx="121" cy="84" r="6.5" fill="#FBBF24" />
+          <circle cx="121" cy="84" r="3" fill="#1F2937" />
+          <polygon points="96,93 104,93 100,97" fill="#F472B6" />
+          <path d="M92 103 Q96 99 100 103 Q104 99 108 103" fill="none" stroke="#F9FAFB" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      `,
+    };
+
+    const INITIAL_MEMORIES = [
+      {
+        id: 1,
+        step: 'Bab 01',
+        title: 'Pertama Kali Bertemu & Date di Wood and Brew Tebet ☕',
+        location: 'Wood and Brew, Tebet',
+        guardianName: 'Si Kucing Barista',
+        catType: 'barista',
+        badgeColor: 'bg-peachLight text-cocoa',
+        story: 'Semua cerita manis kita berawal dari pertemuan pertama dan date di Wood and Brew Tebet. Duduk bareng sambil ngobrol santai, dan dari situ rasanya aku langsung nemu teman ngobrol paling pas buat selamanya.',
+        photoUrl: null,
+      },
+      {
+        id: 2,
+        step: 'Bab 02',
+        title: 'Makanan Favorit: Futago Ya Blok M 🍜',
+        location: 'Futago Ya, Blok M',
+        guardianName: 'Si Kucing Doyan Makan',
+        catType: 'lapar',
+        badgeColor: 'bg-sage/60 text-cocoa',
+        story: 'Kalau urusan kuliner favorit berdua, Futago Ya Blok M selalu masuk daftar teratas. Antre bareng dan makan enak sambil cerita random selalu bikin hari terasa lebih ringan dan seru.',
+        photoUrl: null,
+      },
+      {
+        id: 3,
+        step: 'Bab 03',
+        title: 'Liburan Favorit: Bandung & Bali 🌴',
+        location: 'Bandung & Bali',
+        guardianName: 'Si Kucing Turis',
+        catType: 'turis',
+        badgeColor: 'bg-peachLight text-cocoa',
+        story: 'Dari udara sejuk di Bandung sampai suasana hangat di Bali, perjalanan ke mana pun selalu jadi kenangan favorit karena jalannya bareng kamu, Naya.',
+        photoUrl: null,
+      },
+      {
+        id: 4,
+        step: 'Bab 04',
+        title: 'Try Hard Ketika Main Valorant 🎮',
+        location: 'Valorant — Duo Solid',
+        guardianName: 'Si Kucing Mabar',
+        catType: 'gamer',
+        badgeColor: 'bg-sage/60 text-cocoa',
+        story: 'Momen paling seru dan kocak waktu kita berdua mode try hard main Valorant. Saling kasih callout, panik bareng pas momen genting, tapi tetep kompak dari ronde ke ronde.',
+        photoUrl: null,
+      },
+    ];
+
+    let memoriesData = INITIAL_MEMORIES.map((m) => ({ ...m }));
+
+    function persistMemories() {
+      const ok = safeSetStorage(STORAGE_KEY, JSON.stringify(memoriesData));
+      const notice = document.getElementById('storageNotice');
+      if (notice) {
+        notice.textContent = ok
+          ? '✅ Tersimpan otomatis di browser ini. Gunakan Ekspor Backup (.json) untuk memindahkannya ke perangkat lain.'
+          : 'ℹ️ Perubahan aktif di sesi ini. Gunakan Ekspor Backup (.json) untuk menyimpan salinan data.';
+      }
+    }
+
+    function loadMemories() {
+      const raw = safeGetStorage(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          memoriesData = parsed.map((item, idx) => ({
+            id: item.id ?? idx + 1,
+            step: item.step || `Bab 0${idx + 1}`,
+            title: item.title || 'Memori Bersama Naya',
+            location: item.location || 'Kenangan Kita',
+            guardianName: item.guardianName || 'Si Kucing Penjaga',
+            catType: CAT_SVGS[item.catType] ? item.catType : 'barista',
+            badgeColor: idx % 2 === 0 ? 'bg-peachLight text-cocoa' : 'bg-sage/60 text-cocoa',
+            story: item.story || '',
+            photoUrl: typeof item.photoUrl === 'string' ? item.photoUrl : null,
+          }));
+        }
+      } catch (_) {
+        memoriesData = INITIAL_MEMORIES.map((m) => ({ ...m }));
+      }
+    }
+
+    function getGuardianSvg(catType) {
+      return CAT_SVGS[catType] || CAT_SVGS.barista;
+    }
+
+    // ==================== EFEK SUARA MEOW AMAN ====================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playMeow(pitchMultiplier = 1.0) {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        osc.type = 'triangle';
+        const baseFreq = 450 * pitchMultiplier;
+        osc.frequency.setValueAtTime(baseFreq * 0.85, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.42, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.78, now + 0.44);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1350, now);
+
+        gainNode.gain.setValueAtTime(0.001, now);
+        gainNode.gain.linearRampToValueAtTime(0.12, now + 0.06);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+
+        osc.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.48);
+      } catch (_) {
+        // Aman dari error audio di browser
+      }
+    }
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundLabel = document.getElementById('soundLabel');
+
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+      soundLabel.textContent = soundEnabled ? 'Suara Meow: Aktif' : 'Suara Meow: Mati';
+      if (soundEnabled) playMeow(1.1);
+    });
+
+    // ==================== PARTIKEL SELEBRASI ====================
+    function spawnParticles(x, y, count = 20) {
+      const icons = ['🐾', '💕', '✨', '🐱'];
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'fx-particle text-lg sm:text-xl select-none';
+        span.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 70 + (i % 5) * 28;
+        span.style.left = `${x}px`;
+        span.style.top = `${y}px`;
+        span.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        span.style.setProperty('--ty', `${Math.sin(angle) * dist - 30}px`);
+        span.style.setProperty('--rot', `${(i % 2 === 0 ? 1 : -1) * 180}deg`);
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 1400);
+      }
+    }
+
+    // ==================== GATEKEEPER ====================
+    const gatekeeperScreen = document.getElementById('gatekeeperScreen');
+    const confirmNayaBtn = document.getElementById('confirmNayaBtn');
+    const notNayaBtn = document.getElementById('notNayaBtn');
+    const cheekyMessage = document.getElementById('cheekyMessage');
+    let dodgeStep = 0;
+
+    function nudgeNoButton() {
+      playMeow(0.82);
+      const dx = dodgeStep % 2 === 0 ? 28 : -28;
+      const dy = dodgeStep % 3 === 0 ? -12 : 12;
+      notNayaBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+      cheekyMessage.textContent = 'Hisss!! Radar Haji Bubi udah nangkep manisnya Naya! Pencet tombol masuk di samping ya sayang~ 😼💕';
+      cheekyMessage.classList.remove('opacity-0');
+      dodgeStep++;
+    }
+
+    notNayaBtn.addEventListener('click', nudgeNoButton);
+
+    confirmNayaBtn.addEventListener('click', (e) => {
+      playMeow(1.2);
+      const rect = confirmNayaBtn.getBoundingClientRect();
+      spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+      gatekeeperScreen.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        gatekeeperScreen.classList.add('hidden');
+      }, 350);
+    });
+
+    // ==================== RENDER TIMELINE ====================
+    const timelineContainer = document.getElementById('timelineContainer');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderTimeline() {
+      timelineContainer.innerHTML = '';
+      memoriesData.forEach((item, index) => {
+        const isEven = index % 2 === 1;
+        const row = document.createElement('div');
+        row.className = `relative flex flex-col md:flex-row items-center ${isEven ? 'md:flex-row-reverse' : ''} gap-4 md:gap-8`;
+
+        row.innerHTML = `
+          <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white border-2 border-terracotta shadow-sm items-center justify-center text-base z-10 pointer-events-none">
+            🐾
+          </div>
+
+          <div class="w-full md:w-[calc(50%-2.25rem)]">
+            <article
+              onclick="openMemoryModal(${item.id})"
+              class="cat-card group bg-white rounded-3xl p-4 sm:p-6 border-2 border-peach hover:border-terracotta shadow-soft hover:shadow-card transition-all duration-300 cursor-pointer"
+            >
+              <div class="flex items-start sm:items-center gap-4">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-creamDark rounded-2xl p-2 border border-peach/60 flex items-center justify-center overflow-hidden">
+                  ${getGuardianSvg(item.catType)}
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${item.badgeColor}">
+                      ${escapeHtml(item.step)}
+                    </span>
+                    <span class="text-xs font-semibold text-terracotta">
+                      ${escapeHtml(item.guardianName)}
+                    </span>
+                  </div>
+
+                  <h3 class="font-serif text-base sm:text-xl font-bold text-cocoa group-hover:text-terracotta transition-colors leading-snug mb-1.5">
+                    ${escapeHtml(item.title)}
+                  </h3>
+
+                  <p class="text-xs sm:text-sm text-cocoaLight line-clamp-2 leading-relaxed mb-2.5">
+                    "${escapeHtml(item.story)}"
+                  </p>
+
+                  <div class="inline-flex items-center gap-1 text-xs font-bold text-terracotta">
+                    <span>${item.photoUrl ? '🖼️ Lihat Foto & Cerita' : '📷 Buka Kartu & Pasang Foto'}</span>
+                    <span>→</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="hidden md:block md:w-[calc(50%-2.25rem)]"></div>
+        `;
+
+        timelineContainer.appendChild(row);
+      });
+    }
+
+    // ==================== MODAL KENANGAN, FOTO & EDIT TEKS ====================
+    const memoryModal = document.getElementById('memoryModal');
+    const closeMemoryModalBtn = document.getElementById('closeMemoryModalBtn');
+    const modalLocation = document.getElementById('modalLocation');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalPhotoPreview = document.getElementById('modalPhotoPreview');
+    const modalPhotoPlaceholder = document.getElementById('modalPhotoPlaceholder');
+    const modalCatIllustration = document.getElementById('modalCatIllustration');
+    const modalGuardianTag = document.getElementById('modalGuardianTag');
+    const photoUploadInput = document.getElementById('photoUploadInput');
+    const modalStoryText = document.getElementById('modalStoryText');
+    const toggleEditStoryBtn = document.getElementById('toggleEditStoryBtn');
+    const modalStoryEditContainer = document.getElementById('modalStoryEditContainer');
+    const modalStoryTextarea = document.getElementById('modalStoryTextarea');
+    const cancelEditStoryBtn = document.getElementById('cancelEditStoryBtn');
+    const saveEditStoryBtn = document.getElementById('saveEditStoryBtn');
+    const customMemoryDeleteArea = document.getElementById('customMemoryDeleteArea');
+    const deleteCustomMemoryBtn = document.getElementById('deleteCustomMemoryBtn');
+    const confirmDeleteBox = document.getElementById('confirmDeleteBox');
+    const confirmDeleteYesBtn = document.getElementById('confirmDeleteYesBtn');
+    const confirmDeleteNoBtn = document.getElementById('confirmDeleteNoBtn');
+
+    let activeMemoryId = null;
+
+    function compressImageFile(file, maxWidth, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => callback(ev.target.result);
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openMemoryModal(id) {
+      const memory = memoriesData.find((m) => m.id === id);
+      if (!memory) return;
+
+      activeMemoryId = id;
+      playMeow(1.0);
+
+      modalLocation.textContent = memory.location;
+      modalTitle.textContent = memory.title;
+      modalGuardianTag.textContent = `Dijaga oleh ${memory.guardianName} 🐾`;
+      modalStoryText.textContent = `"${memory.story}"`;
+      modalStoryTextarea.value = memory.story;
+
+      modalStoryText.classList.remove('hidden');
+      modalStoryEditContainer.classList.add('hidden');
+      confirmDeleteBox.classList.add('hidden');
+
+      if (!DEFAULT_IDS.includes(memory.id)) {
+        customMemoryDeleteArea.classList.remove('hidden');
+      } else {
+        customMemoryDeleteArea.classList.add('hidden');
+      }
+
+      if (memory.photoUrl) {
+        modalPhotoPreview.src = memory.photoUrl;
+        modalPhotoPreview.classList.remove('hidden');
+        modalPhotoPlaceholder.classList.add('hidden');
+      } else {
+        modalPhotoPreview.classList.add('hidden');
+        modalPhotoPlaceholder.classList.remove('hidden');
+        modalCatIllustration.innerHTML = getGuardianSvg(memory.catType);
+      }
+
+      memoryModal.classList.remove('hidden');
+      memoryModal.classList.add('flex');
+    }
+
+    function closeMemoryModal() {
+      memoryModal.classList.add('hidden');
+      memoryModal.classList.remove('flex');
+      activeMemoryId = null;
+    }
+
+    closeMemoryModalBtn.addEventListener('click', closeMemoryModal);
+    memoryModal.addEventListener('click', (e) => {
+      if (e.target === memoryModal) closeMemoryModal();
+    });
+
+    photoUploadInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || activeMemoryId === null) return;
+
+      compressImageFile(file, 960, 0.82, (dataUrl) => {
+        const memory = memoriesData.find((m) => m.id === activeMemoryId);
+        if (memory) {
+          memory.photoUrl = dataUrl;
+          modalPhotoPreview.src = dataUrl;
+          modalPhotoPreview.classList.remove('hidden');
+          modalPhotoPlaceholder.classList.add('hidden');
+          persistMemories();
+          renderTimeline();
+          playMeow(1.2);
+        }
+      });
+      e.target.value = '';
+    });
+
+    toggleEditStoryBtn.addEventListener('click', () => {
+      modalStoryText.classList.add('hidden');
+      modalStoryEditContainer.classList.remove('hidden');
+      modalStoryTextarea.focus();
+    });
+
+    cancelEditStoryBtn.addEventListener('click', () => {
+      modalStoryText.classList.remove('hidden');
+      modalStoryEditContainer.classList.add('hidden');
+    });
+
+    saveEditStoryBtn.addEventListener('click', () => {
+      if (activeMemoryId === null) return;
+      const memory = memoriesData.find((m) => m.id === activeMemoryId);
+      const nextStory = modalStoryTextarea.value.trim();
+      if (memory && nextStory) {
+        memory.story = nextStory;
+        modalStoryText.textContent = `"${memory.story}"`;
+        persistMemories();
+        renderTimeline();
+        playMeow(1.1);
+      }
+      modalStoryText.classList.remove('hidden');
+      modalStoryEditContainer.classList.add('hidden');
+    });
+
+    deleteCustomMemoryBtn.addEventListener('click', () => {
+      confirmDeleteBox.classList.remove('hidden');
+    });
+
+    confirmDeleteNoBtn.addEventListener('click', () => {
+      confirmDeleteBox.classList.add('hidden');
+    });
+
+    confirmDeleteYesBtn.addEventListener('click', () => {
+      if (activeMemoryId === null || DEFAULT_IDS.includes(activeMemoryId)) return;
+      memoriesData = memoriesData.filter((m) => m.id !== activeMemoryId);
+      persistMemories();
+      renderTimeline();
+      closeMemoryModal();
+      playMeow(0.9);
+    });
+
+    // ==================== MODAL TAMBAH BAB BARU ====================
+    const openAddMemoryBtn = document.getElementById('openAddMemoryBtn');
+    const addMemoryModal = document.getElementById('addMemoryModal');
+    const closeAddMemoryModalBtn = document.getElementById('closeAddMemoryModalBtn');
+    const cancelAddMemoryBtn = document.getElementById('cancelAddMemoryBtn');
+    const addMemoryForm = document.getElementById('addMemoryForm');
+    const newStepInput = document.getElementById('newStepInput');
+    const newLocationInput = document.getElementById('newLocationInput');
+    const newTitleInput = document.getElementById('newTitleInput');
+    const newGuardianSelect = document.getElementById('newGuardianSelect');
+    const newStoryTextarea = document.getElementById('newStoryTextarea');
+    const newPhotoInput = document.getElementById('newPhotoInput');
+    const newPhotoStatus = document.getElementById('newPhotoStatus');
+
+    let pendingNewPhotoUrl = null;
+
+    function openAddMemoryModal() {
+      pendingNewPhotoUrl = null;
+      newPhotoStatus.textContent = 'Belum ada foto dipilih';
+      if (!newStepInput.value.trim()) {
+        newStepInput.value = `Bab 0${memoriesData.length + 1}`;
+      }
+      addMemoryModal.classList.remove('hidden');
+      addMemoryModal.classList.add('flex');
+    }
+
+    function closeAddMemoryModal() {
+      addMemoryModal.classList.add('hidden');
+      addMemoryModal.classList.remove('flex');
+    }
+
+    openAddMemoryBtn.addEventListener('click', openAddMemoryModal);
+    closeAddMemoryModalBtn.addEventListener('click', closeAddMemoryModal);
+    cancelAddMemoryBtn.addEventListener('click', closeAddMemoryModal);
+    addMemoryModal.addEventListener('click', (e) => {
+      if (e.target === addMemoryModal) closeAddMemoryModal();
+    });
+
+    newPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 960, 0.82, (dataUrl) => {
+        pendingNewPhotoUrl = dataUrl;
+        newPhotoStatus.textContent = `Foto siap: ${file.name}`;
+      });
+      e.target.value = '';
+    });
+
+    addMemoryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = newTitleInput.value.trim();
+      const location = newLocationInput.value.trim();
+      const story = newStoryTextarea.value.trim();
+      if (!title || !location || !story) return;
+
+      const selectedOption = newGuardianSelect.options[newGuardianSelect.selectedIndex];
+      const guardianLabel = selectedOption ? selectedOption.textContent : 'Si Kucing Penjaga';
+      const nextId = memoriesData.reduce((max, m) => Math.max(max, m.id), 0) + 1;
+
+      memoriesData.push({
+        id: nextId,
+        step: newStepInput.value.trim() || `Bab ${nextId}`,
+        title,
+        location,
+        guardianName: guardianLabel,
+        catType: newGuardianSelect.value,
+        badgeColor: nextId % 2 === 0 ? 'bg-peachLight text-cocoa' : 'bg-sage/60 text-cocoa',
+        story,
+        photoUrl: pendingNewPhotoUrl,
+      });
+
+      persistMemories();
+      renderTimeline();
+      addMemoryForm.reset();
+      pendingNewPhotoUrl = null;
+      closeAddMemoryModal();
+      playMeow(1.25);
+    });
+
+    // ==================== EKSPOR & IMPOR BACKUP (.JSON) ====================
+    const exportBackupBtn = document.getElementById('exportBackupBtn');
+    const importBackupInput = document.getElementById('importBackupInput');
+
+    exportBackupBtn.addEventListener('click', () => {
+      try {
+        const blob = new Blob([JSON.stringify(memoriesData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'arsip-kenangan-naya-hafezd.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (_) {
+        // Mengabaikan kegagalan unduhan di lingkungan terbatas
+      }
+    });
+
+    importBackupInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (Array.isArray(imported) && imported.length > 0) {
+            memoriesData = imported;
+            persistMemories();
+            renderTimeline();
+            playMeow(1.15);
+          }
+        } catch (_) {
+          // Mengabaikan file JSON yang tidak valid
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // ==================== ANIMASI KUCING PADA MESIN MOOD BOOSTER ====================
+    const MOOD_PROFILES = {
+      capek: {
+        badge: '🥱 Kucing Selimut Hangat',
+        pitch: 0.86,
+        message: 'Naya lagi capek banget ya sayang? Sini rebahan dulu, tarik napas pelan-pelan. Hafezd siap pijetin pundak sama nemenin istirahat biar capeknya ilang.',
+        svg: `
+          <svg viewBox="0 0 140 140" class="w-full h-full cat-art anim-droop" aria-label="Kucing Capek Selimut">
+            <rect x="24" y="78" width="92" height="44" rx="16" fill="#FFD6BA" stroke="#9A5B43" stroke-width="2" />
+            <ellipse cx="70" cy="64" rx="34" ry="27" fill="#F9F3E6" stroke="#856556" stroke-width="2" />
+            <polygon points="44,44 38,18 62,34" fill="#F9F3E6" stroke="#856556" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="96,44 102,18 78,34" fill="#F9F3E6" stroke="#856556" stroke-width="2" stroke-linejoin="round" />
+            <path d="M52 64 Q58 69 64 64" fill="none" stroke="#5C4033" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M76 64 Q82 69 88 64" fill="none" stroke="#5C4033" stroke-width="2.4" stroke-linecap="round" />
+            <polygon points="67,71 73,71 70,75" fill="#F472B6" />
+            <path d="M65 78 Q70 75 75 78" fill="none" stroke="#5C4033" stroke-width="2" stroke-linecap="round" />
+            <text x="98" y="34" font-size="14" font-weight="bold" fill="#D97B59">zZz</text>
+          </svg>
+        `,
+      },
+      kangen: {
+        badge: '🥺 Kucing Kurir Rindu',
+        pitch: 1.12,
+        message: 'Kucingnya lagi melompat-lompat bawain pesan rindu buat Naya! Hafezd juga kangen banget sama kamu, tunggu peluknya ya cantikku.',
+        svg: `
+          <svg viewBox="0 0 140 140" class="w-full h-full cat-art anim-pounce" aria-label="Kucing Kangen">
+            <ellipse cx="70" cy="96" rx="30" ry="28" fill="#FFEBE0" stroke="#9A5B43" stroke-width="2" />
+            <ellipse cx="70" cy="62" rx="34" ry="27" fill="#FFEBE0" stroke="#9A5B43" stroke-width="2" />
+            <g class="anim-ear-l">
+              <polygon points="44,42 38,16 62,32" fill="#FFEBE0" stroke="#9A5B43" stroke-width="2" stroke-linejoin="round" />
+            </g>
+            <g class="anim-ear-r">
+              <polygon points="96,42 102,16 78,32" fill="#FFEBE0" stroke="#9A5B43" stroke-width="2" stroke-linejoin="round" />
+            </g>
+            <circle cx="58" cy="62" r="6" fill="#5C4033" />
+            <circle cx="56" cy="60" r="2" fill="#FFFFFF" />
+            <circle cx="82" cy="62" r="6" fill="#5C4033" />
+            <circle cx="80" cy="60" r="2" fill="#FFFFFF" />
+            <path class="anim-heart-pulse" d="M77 24 C77 18, 68 15, 66 21 C64 15, 55 18, 55 24 C55 31, 66 36, 66 36 C66 36, 77 31, 77 24 Z" fill="#F472B6" transform="translate(26, -6)" />
+            <polygon points="67,69 73,69 70,73" fill="#F472B6" />
+            <path d="M64 76 Q70 81 76 76" fill="none" stroke="#5C4033" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        `,
+      },
+      ngambek: {
+        badge: '😾 Kucing Cemberut Lucu',
+        pitch: 0.9,
+        message: 'Eits, muka ngambeknya tetep kelihatan lucu tau Naya! Hafezd minta maaf kalau ada salah ya, sini damai pakai peluk sama jajan enak.',
+        svg: `
+          <svg viewBox="0 0 140 140" class="w-full h-full cat-art anim-grump" aria-label="Kucing Ngambek">
+            <ellipse cx="70" cy="96" rx="30" ry="28" fill="#E2E8F0" stroke="#64748B" stroke-width="2" />
+            <ellipse cx="70" cy="64" rx="34" ry="27" fill="#E2E8F0" stroke="#64748B" stroke-width="2" />
+            <polygon points="44,44 38,18 62,34" fill="#E2E8F0" stroke="#64748B" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="96,44 102,18 78,34" fill="#E2E8F0" stroke="#64748B" stroke-width="2" stroke-linejoin="round" />
+            <line x1="50" y1="54" x2="64" y2="59" stroke="#334155" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="90" y1="54" x2="76" y2="59" stroke="#334155" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="58" cy="63" r="5.5" fill="#334155" />
+            <circle cx="82" cy="63" r="5.5" fill="#334155" />
+            <polygon points="67,70 73,70 70,74" fill="#F472B6" />
+            <path d="M63 79 Q70 74 77 79" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        `,
+      },
+      semangat: {
+        badge: '✨ Kucing Sorak Semangat',
+        pitch: 1.28,
+        message: 'Semangat ya cantikku Naya! Apapun yang lagi kamu kerjain hari ini, kamu pasti bisa. Hafezd selalu dukung dan bangga sama kamu!',
+        svg: `
+          <svg viewBox="0 0 140 140" class="w-full h-full cat-art anim-cheer" aria-label="Kucing Semangat">
+            <ellipse cx="70" cy="96" rx="30" ry="28" fill="#FEF3C7" stroke="#B45309" stroke-width="2" />
+            <ellipse cx="70" cy="62" rx="34" ry="27" fill="#FEF3C7" stroke="#B45309" stroke-width="2" />
+            <polygon points="44,42 38,16 62,32" fill="#FEF3C7" stroke="#B45309" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="96,42 102,16 78,32" fill="#FEF3C7" stroke="#B45309" stroke-width="2" stroke-linejoin="round" />
+            <path d="M51 63 Q58 55 65 63" fill="none" stroke="#5C4033" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M75 63 Q82 55 89 63" fill="none" stroke="#5C4033" stroke-width="2.8" stroke-linecap="round" />
+            <polygon points="67,69 73,69 70,73" fill="#F472B6" />
+            <path d="M62 75 Q70 84 78 75 Z" fill="#F87171" />
+            <circle cx="28" cy="36" r="5" fill="#FBBF24" />
+            <circle cx="112" cy="34" r="5" fill="#F472B6" />
+          </svg>
+        `,
+      },
+    };
+
+    function selectMood(moodKey) {
+      const profile = MOOD_PROFILES[moodKey];
+      if (!profile) return;
+
+      playMeow(profile.pitch);
+
+      document.querySelectorAll('.mood-btn').forEach((btn) => {
+        if (btn.getAttribute('data-mood') === moodKey) {
+          btn.classList.add('mood-btn-active');
+        } else {
+          btn.classList.remove('mood-btn-active');
+        }
+      });
+
+      const stage = document.getElementById('moodCatStage');
+      const badge = document.getElementById('moodBadgeLabel');
+      const text = document.getElementById('moodTextOutput');
+
+      if (stage) stage.innerHTML = profile.svg;
+      if (badge) badge.textContent = profile.badge;
+      if (text) text.textContent = profile.message;
+    }
+
+    // ==================== MODAL KUPON PELUK & CIUM ====================
+    const claimHugBtn = document.getElementById('claimHugBtn');
+    const couponModal = document.getElementById('couponModal');
+    const closeCouponModalBtn = document.getElementById('closeCouponModalBtn');
+    const acceptCouponBtn = document.getElementById('acceptCouponBtn');
+
+    claimHugBtn.addEventListener('click', (e) => {
+      playMeow(1.2);
+      const rect = claimHugBtn.getBoundingClientRect();
+      spawnParticles(rect.left + rect.width / 2, rect.top, 20);
+      couponModal.classList.remove('hidden');
+      couponModal.classList.add('flex');
+    });
+
+    function closeCouponModal() {
+      couponModal.classList.add('hidden');
+      couponModal.classList.remove('flex');
+    }
+
+    closeCouponModalBtn.addEventListener('click', closeCouponModal);
+    couponModal.addEventListener('click', (e) => {
+      if (e.target === couponModal) closeCouponModal();
+    });
+
+    acceptCouponBtn.addEventListener('click', () => {
+      playMeow(1.28);
+      const rect = acceptCouponBtn.getBoundingClientRect();
+      spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+      acceptCouponBtn.textContent = 'Kupon Diklaim! Peluk & Cium Hafezd 💕';
+      setTimeout(() => {
+        closeCouponModal();
+        acceptCouponBtn.textContent = 'Klaim Peluk & Cium Sekarang 🐾💕';
+      }, 1300);
+    });
+
+    // ==================== INISIALISASI ====================
+    loadMemories();
+    renderTimeline();
+    selectMood('kangen');
+  </script>
+</body>
+</html>
